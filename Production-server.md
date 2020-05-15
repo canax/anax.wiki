@@ -132,8 +132,32 @@ Make updates to the Makefile is needed, based on your configuration. Then genera
 make virtual-hosts-https
 ```
 
-If you want to rollback to HTTP you do whi by replacing the configuration files with the HTTP setup.
+If you want to rollback to HTTP you do this by replacing the configuration files with the HTTP setup.
 
 ```
 make virtual-hosts
+```
+
+
+
+### Update the production server
+
+You can login to the production server and update like this.
+
+```
+git pull                  # Get the latest source
+make local-publish        # Copy to production
+```
+
+If you need to clean up the cache you can do like this.
+
+```
+make local-publish-clean  # Copy to production and clean cache
+make warm-cache           # Access the site and warm the cache
+```
+
+You can also publish direct from your development server like this.
+
+```
+make production-publish  # ssh to production and update it
 ```
